@@ -4,7 +4,7 @@ module instr_decoder (
     output logic [2:0] immSrc
 );
 
-    always_comb begin
+    always @* begin
         if (opcode[1:0] == 2'b11) begin //The least two significant bits of opcode for RV32I should always be 11
             case (opcode[6:2])
                 5'b0:     immSrc = 3'b000; //I_type_mem -> Load
