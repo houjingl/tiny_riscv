@@ -102,7 +102,7 @@ module lw_tb();
 
         `assert_equal(uut.opcode, 7'b0000011)
         `assert_equal(uut.instr[19:15], 2)
-        `assert_equal(uut.immExt, 8)
+        `assert_equal(uut.immExt, -8)
 
         wait_till_next_cfsm_state(uut.M_CTRL.CTRL_FSM.MEMADR);
 

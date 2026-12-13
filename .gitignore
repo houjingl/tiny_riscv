@@ -1,0 +1,24 @@
+# Local Vivado projects and generated files
+vivado/
+.Xil/
+*.cache/
+*.runs/
+*.sim/
+*.hw/
+*.gen/
+*.ip_user_files/
+*.jou
+*.log
+*.wdb
+
+# Icarus Verilog builds and simulation waveforms
+/out/
+/core/multicycle/testbench/vcd/
+*.vvp
+*.vcd
+*.fst
+
+# Temporary files
+*.tmp
+*.bak
+*~

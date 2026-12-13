@@ -24,6 +24,9 @@ module main_control_unit (
 );
 
     alu_op_t ALUop;
+    logic branch, PCupdate;
+
+    assign PCWrite = PCupdate | (branch & zeroFlag);
 
     instr_decoder INSTR_DECODER (
         .opcode(opcode),
@@ -43,7 +46,7 @@ module main_control_unit (
         .rstn(rstn),
         .opcode(opcode),
         .branch(branch),
-        .PCupdate(PCWrite),
+        .PCupdate(PCupdate),
         .RegWrite(RegWrite),
         .MemWrite(MemWrite),
         .IRWrite(IRWrite),

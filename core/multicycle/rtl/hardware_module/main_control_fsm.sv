@@ -221,7 +221,7 @@ module main_FSM(
                 // Outputs for JAL state
                 IRWrite   = 1'b0;
                 PCupdate  = 1'b1;
-                RegWrite  = 1'b1;
+                RegWrite  = 1'b0; // Link is written in ALUWB.
                 MemWrite  = 1'b0;
                 branch    = 1'b0;
 
