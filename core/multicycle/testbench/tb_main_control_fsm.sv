@@ -6,7 +6,7 @@
 
 module tb_fsm ();
     // System Clock and reset
-    logic clk;
+    logic clk = 0;
     logic rstn;
     //Control signals
     op_code_t opcode;

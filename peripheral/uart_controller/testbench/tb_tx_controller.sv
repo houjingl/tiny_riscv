@@ -15,7 +15,7 @@ module tb();
   logic serial_out;
 
   // Instantiate DUT
-  uart_controller #(
+  uart_tx_controller #(
     .INPUT_DATA_WIDTH(INPUT_DATA_WIDTH),
     .F_CLK(16000000)
   ) uut (

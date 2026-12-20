@@ -103,7 +103,7 @@ module tb ();
             begin
                 data_in = expected[i];
                 $display("[%0t ps] TX byte=0x%02h", $time, data_in);
-                @ (posedge dut.tx_byte_done_pulse === 1'b1); // blocking 
+                @(posedge dut.tx_byte_done_pulse);
             end
     
         @(posedge clk_16mhz); // one extra cycle for clean edge
@@ -136,9 +136,6 @@ module tb ();
     initial begin
         apply_reset(10);
         tx_start = 1'b0;
-        serial_in = 1'b1;
-        serial_out = 1'b1;
-        //Reset everything set UART line to idle mode
 
         send_bytes();
 
