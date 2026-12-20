@@ -36,7 +36,7 @@ module baud_tick_generator #(
     assign baud_tick = (sum == COUNTER_RESET_LIM - 1) ? 1:0;
     
     always_ff @ (posedge clk_16mhz) begin
-        if (tx_done) enabled <= 1'b0;
+        if (!rstn || tx_done) enabled <= 1'b0;
         else if (tx_en) enabled <= 1'b1;
     end
     

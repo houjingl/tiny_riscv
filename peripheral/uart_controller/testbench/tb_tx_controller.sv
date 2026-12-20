@@ -9,7 +9,7 @@ module tb();
   // DUT I/O
   localparam int INPUT_DATA_WIDTH = 8;
   logic [INPUT_DATA_WIDTH-1:0] data_in;
-  logic tx_en;
+  logic tx_en = 1'b0;
   baud_set_t baud_setting;     
   logic tx_done;
   logic serial_out;
@@ -62,6 +62,24 @@ module tb();
     rstn = 1'b0;
     wait_n_clock_cycles(2);
     rstn = 1'b1;
+
+    // Abort a zero byte before its first data bit. No more ticks should
+    // shift the aborted byte onto the line after reset is released.
+    @(negedge clk_16mhz);
+    baud_setting = BAUD_SET_1000000;
+    data_in = 8'h00;
+    tx_en = 1'b1;
+    @(negedge clk_16mhz);
+    tx_en = 1'b0;
+    repeat (4) @(negedge clk_16mhz);
+    rstn = 1'b0;
+    repeat (2) @(negedge clk_16mhz);
+    rstn = 1'b1;
+    repeat (2 * BAUD_1000000) begin
+        @(negedge clk_16mhz);
+        if (serial_out !== 1'b1 || tx_done !== 1'b0)
+            $fatal(1, "Aborted TX resumed after reset");
+    end
 
     //Testing TX capability in different baud rate configurations
     
