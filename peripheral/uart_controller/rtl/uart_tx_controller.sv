@@ -33,7 +33,11 @@ module uart_tx_controller #(
     logic [4:0] count;
 
     always@(posedge clk_16mhz) begin
-        if (tx_en) begin //will start the tick generator
+        if (!rstn) begin
+            serial_out <= 1'b1;
+            count <= '0;
+        end
+        else if (tx_en) begin //will start the tick generator
             data_tbs <= data_in; //clock data
             serial_out <= 1'b0;
             count <= 0;

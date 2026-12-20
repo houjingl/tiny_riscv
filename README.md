@@ -19,6 +19,24 @@ All CPU cores and peripherals are written in **SystemVerilog**. Each processor d
 
 ---
 
+## RTL sanity regression
+
+Run `make sanity` from the repository root on Linux or WSL with GNU Make,
+Bash, GNU coreutils and Icarus Verilog 12. The suite uses the checked-in
+`assembly.hex`. Regenerate it with `sh core/multicycle/testbench/assemble.sh`
+after editing `assembly.S`.
+
+The **RTL sanity** check runs on PR updates, merge queues and pushes to
+`main`. Each bench compiles separately and has 30 seconds to finish.
+See `out/sanity/` locally or download the failure logs from GitHub Actions.
+
+Put new benches in the multicycle, singlecycle or UART `testbench/` directory.
+Each `.sv` file runs automatically. Match the top module to the filename,
+use `$fatal(1, ...)` for mismatches and `$finish` on success. Add established
+tests to `required` in `scripts/sanity.sh` to catch accidental removal.
+The standalone FSM and UART TX benches check progress to completion.
+Processor tests and UART loopback provide additional functional checks.
+
 ## II. ReadMe Navigator  
 - [Overview](#i-overview)  
 - [ReadMe Navigator](#ii-readme-navigator)  

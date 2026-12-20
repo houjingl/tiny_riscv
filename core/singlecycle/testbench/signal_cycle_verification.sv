@@ -17,7 +17,7 @@
 
 module testbench ();
 
-    logic clk, rstn;
+    logic clk = 0, rstn;
 
     parameter clk_cycle = 10; // 10ns
 
@@ -28,7 +28,7 @@ module testbench ();
     initial begin
         $display("Resetting system \n");
         rstn <= 1'b0;
-        #10;
+        #10 rstn = 1'b1;
     end
 
     //input logics
@@ -44,23 +44,25 @@ module testbench ();
     data_mem DATAMEM (.addr(ALUResult), .w_datain(WriteData), .w_enable(MemWrite), .clk(clk), .r_dataout(ReadData));
     single_cycle_riscv DUT (.clk(clk), .system_rstn(rstn), .instr(instr), .ReadData(ReadData), .PC(PC), .MemWrite(MemWrite), .ALUResult(ALUResult), .WriteData(WriteData));
 
+    logic saw_result = 0;
     always@(negedge clk) begin : Score_board //Checking the last Sw instr
         if(MemWrite)
         begin
             if (ALUResult === 100 && WriteData === 25) begin
                 $display("Simulation Result:");
-                $display("Successful");
+                saw_result <= 1;
          
             end
             else if (ALUResult !== 96) begin
                 $display("Simulation Result:");
-                $display("Failed");
+                $fatal(1, "Unexpected store addr=%h data=%h", ALUResult, WriteData);
                
             end
         end
         else if (instr == 32'h0021_0063) // done j done
         begin
-            $stop;
+            if (!saw_result) $fatal(1, "Missing store of 25 to address 100");
+            $finish;
         end 
     end
    

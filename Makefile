@@ -99,3 +99,7 @@ list_mc_tb:
 # Clean generated artifacts
 clean:
 	@rm -rf $(OUT_DIR) $(TB_VCD_BASE_PATH)
+
+.PHONY: sanity
+sanity:
+	bash scripts/sanity.sh
